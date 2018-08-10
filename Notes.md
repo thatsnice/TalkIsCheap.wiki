@@ -23,3 +23,4 @@ Host lifecycle
 Goal:
 tic.thatsnice.org managed by TIC (and hosted on multiple providers... whahahaha)
 
+TIC should document what in the 7 layer burrito changes, constraints, or other objects take effect.
