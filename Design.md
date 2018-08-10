@@ -12,12 +12,19 @@ TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
 - authz: User, Group, Role
 - resource: Host, Link, Service
 
+## All objects
+
+- must have
+  - a name
+  - a version
+  - one or more ISO OSI "7 layer burrito" model layers they touch. Some will
+    vary by class (all Users are Application layer) some will vary by instance
+    (Metrics may measure any layer or even several).
+
 ## Metric
 
-- must have a version
-- must have a name
 - should have parameters
-- should have a context (host, switch, user, group, ...)
+- should have contexts (host, switch, user, group, ...)
 - should have an implementation
 - should have minimal, documented side-effects
 - should have units
@@ -32,5 +39,6 @@ Example metric: "one minute load average"
   - range: zero to infinity
 
 ## Control
+
 
 ## Constraint
