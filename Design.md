@@ -87,7 +87,7 @@ Example metric: "one minute load average"
 
 ## Constraint
 
-A constraint is requires that one value be greater than another. Either of the
+A constraint requires that one value be greater than another. Either of the
 two values may be a constant, but one must be a formula which is composed of
 at least one Metric. TIC adjusts Controls to keep Constraints "true".
 
