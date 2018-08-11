@@ -26,7 +26,20 @@ TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
 - has
   - context(s) (host, switch, user, group, ...)
   - an implementation
+  - parameters
   - expected side-effects, if any
+- should have
+  - rollback ActionImplementation
+
+
+## Action
+
+When an ActionImplementation is used, it generates an Action which tracks the
+execution of the implementation.
+
+- has
+  - ActionImplementation
+  - parameters used
 
 ## Metric
 
@@ -54,7 +67,7 @@ Example metric: "one minute load average"
     - increase/decrease may just be a parameter
   - related constraints
     - pre-requisites
-    - required results
+    - required results (rollback when not satisfied)
 - may have
   - expected metric effects
 - will gather
