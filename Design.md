@@ -9,8 +9,13 @@
 
 TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
 
-- authz: User, Group, Role
-- resource: Host, Link, Service
+- inventory/configuration
+  - authz:        User, Group, Role
+  - resources:    Host, Link, Service
+
+- ticketing
+  - incident:     observed violation of a constraint
+  - service call: human request
 
 ## All objects
 
