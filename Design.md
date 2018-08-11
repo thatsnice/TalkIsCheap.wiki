@@ -20,11 +20,19 @@ TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
 ## All objects
 
 - must have
-  - a name
+  - a UUID (to allow names to change without breaking references)
+  - an origin (default/base install, user input, etc)
+  - a name (may be partly an auto-incrementing number)
   - a version
   - one or more ISO OSI "7 layer burrito" model layers they touch. Some will
     vary by class (all Users are Application layer) some will vary by instance
-    (Metrics may measure any layer or even several).
+    (Metrics may measure any layer or even several). May be 'inherited' from
+    a previous version or from the object's class.
+  - a 'deleted' flag
+- should have
+  - a previous version reference, if not first version
+- may have
+  - a parent namespace
 
 ## ActionImplementation
 
@@ -35,7 +43,6 @@ TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
   - expected side-effects, if any
 - should have
   - rollback ActionImplementation
-
 
 ## Action
 
@@ -81,6 +88,16 @@ Example metric: "one minute load average"
 ## Constraint
 
 - has
-  - origin (default/base install, user input, etc)
   - metric
   - threshold (formula + above/below)
+
+## ResourceType
+
+- has
+  - a context
+
+## Resource
+
+- has
+  - a ResourceType
+
