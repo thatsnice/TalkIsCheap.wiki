@@ -87,17 +87,42 @@ Example metric: "one minute load average"
 
 ## Constraint
 
+A constraint is requires that one value be greater than another. Either of the
+two values may be a constant, but one must be a formula which is composed of
+at least one Metric. TIC adjusts Controls to keep Constraints "true".
+
 - has
-  - metric
-  - threshold (formula + above/below)
+  - two formulae: upper and lower
+
+For example: "Finish serving human-facing web objects within 100 milliseconds
+of when the load balancer receives the packet completing the corresponding
+HTTP request from the client." The upper formula is the constant expression
+"100 milliseconds". The lower formula would be a Metric reporting on how long
+it's taking to serve pages.
+
+Through experimentation the system would discover that scaling up load
+balancers, caching servers, app servers and database shards can (eventually)
+lower latency.
 
 ## ResourceType
 
-- has
-  - a context
+- is a kind of Metric
 
 ## Resource
 
+- is a kind of Measurement
 - has
   - a ResourceType
+
+## Context
+
+A Context is a mode of interaction with a system. ResourceTypes use contexts
+to explain how to manipulate them. All ActionImplementations which match a
+given Context can manipulate the ResourceTypes which have that Context.
+
+Examples:
+
+- Router        via CLI
+- Host          via shell
+- Cloud Account via API
 
