@@ -21,16 +21,25 @@ TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
     vary by class (all Users are Application layer) some will vary by instance
     (Metrics may measure any layer or even several).
 
+## ActionImplementation
+
+- has
+  - context(s) (host, switch, user, group, ...)
+  - an implementation
+  - expected side-effects, if any
+
 ## Metric
 
-- should have parameters
-- should have contexts (host, switch, user, group, ...)
-- should have an implementation
-- should have minimal, documented side-effects
-- should have units
-- should have an expected range
+- has
+  - parameters
+  - ActionImplementation
+  - units
+  - an expected range of values
+
+Side-effects should be minimized
 
 Example metric: "one minute load average"
+  - layers: application?
   - parameters: none
   - context: a host
   - implementation: `uptime | sed 's/.*average: //;s/,.*//'`
@@ -40,5 +49,20 @@ Example metric: "one minute load average"
 
 ## Control
 
+- should have
+  - "increase" and "decrease" implementations
+    - increase/decrease may just be a parameter
+  - related constraints
+    - pre-requisites
+    - required results
+- may have
+  - expected metric effects
+- will gather
+  - observed metric effects
 
 ## Constraint
+
+- has
+  - origin (default/base install, user input, etc)
+  - metric
+  - threshold (formula + above/below)
