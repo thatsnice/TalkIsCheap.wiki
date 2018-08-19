@@ -43,8 +43,16 @@ TIC automatically adjusts Controls to drive Metrics to satisfy Constraints.
   - expected side-effects, if any
 - should have
   - rollback ActionImplementation
+  - validation Constraint(s)
+- may have
+  - pre-condition Constraint(s)
 
 ## Action
+
+An Action encapsulates a real or simulated interaction with a system. It
+includes the motivation for the interation, the target resource, the
+parameters of the interaction and it tracks the results and optional attempt
+at rollback.
 
 When an ActionImplementation is used, it generates an Action which tracks the
 execution of the implementation.
@@ -52,6 +60,9 @@ execution of the implementation.
 - has
   - ActionImplementation
   - parameters used
+- does
+  - rollback
+    - if possible, creates an action which reverses this action
 
 ## Metric
 
@@ -74,14 +85,11 @@ Example metric: "one minute load average"
 
 ## Control
 
-- should have
-  - "increase" and "decrease" implementations
-    - increase/decrease may just be a parameter
-  - related constraints
-    - pre-requisites
-    - required results (rollback when not satisfied)
+- has
+  - "bump" implementation
 - may have
   - expected metric effects
+  - converse Control (un-bump)
 - will gather
   - observed metric effects
 
@@ -104,9 +112,15 @@ Through experimentation the system would discover that scaling up load
 balancers, caching servers, app servers and database shards can (eventually)
 lower latency.
 
+NOTE: I considered "greater or equal" above but decided ops is never precise
+so equality is rare enough to be considered likely to be an error. If there is
+ever a use case where `lower() == upper()` isn't a breach, subtract a very
+small number from the lower bound and get on with your life.
+
 ## ResourceType
 
 - is a kind of Metric
+  - because Resources are discovered via measurement
 
 ## Resource
 
@@ -114,11 +128,12 @@ lower latency.
 - has
   - a ResourceType
 
-## Context
+## ContextType
 
-A Context is a mode of interaction with a system. ResourceTypes use contexts
-to explain how to manipulate them. All ActionImplementations which match a
-given Context can manipulate the ResourceTypes which have that Context.
+A ContextType is a mode of interaction with a system. ResourceTypes use
+ContextTypes to explain how to manipulate them. All ActionImplementations
+which match a given ContextType can manipulate the ResourceTypes which have
+that ContextType.
 
 Examples:
 
@@ -126,3 +141,21 @@ Examples:
 - Host          via shell
 - Cloud Account via API
 
+## Context
+
+A Context is a specific interaction channel. It connects an Action to a
+Resource.
+
+- has
+  - ContextType
+  - ActionType
+  - Resource
+  - Action
+
+# Clarification
+
+## Difference between Action, ActionType, Context and ContextType
+
+An ActionType is a template for an Action. A ContextType is a template for a
+Context. A ContextType creates a Context from a Resource and parameters. An
+ActionType creates an Action from a Context.
